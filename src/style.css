@@ -7,6 +7,7 @@ input {
   border-radius: 8px;
   border: none;
   padding: 6px 16px;
+  margin-right: 6px;
 }
 
 button {
@@ -22,6 +23,10 @@ button:hover {
   cursor: pointer;
 }
 
+#root{
+  position: relative;
+}
+
 /* .input-area {
   background-color: #c6e5d9;
   width: 400px;
@@ -32,10 +37,11 @@ button:hover {
 } */
 
 .incomplate-area {
+  position: relative;
   border: 2px solid #aacfd0;
-  width: 400px;
+  width: 420px;
   min-height: 100px;
-  padding: 8px;
+  padding: 8px 8px 108px 8px;
   margin: 8px;
   border-radius: 8px;
 }
@@ -43,7 +49,7 @@ button:hover {
 .complate-area {
   border: 2px solid #aacfd0;
   background-color: #c9dede;
-  width: 400px;
+  width: 420px;
   min-height: 100px;
   padding: 8px;
   margin: 8px;
@@ -61,6 +67,83 @@ button:hover {
   align-items: center;
 }
 
-.todo-item {
+.todo-item,
+.todo-limit {
   margin: 6px;
+}
+
+.today{
+  color: rgb(195, 75, 95);
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+.overLimit{
+  color: rgb(140, 121, 101);
+  margin-right: 6px;
+}
+
+.feature{
+  color: #79a8a9;
+}
+
+.dog {
+  width: 150px;
+  height: 80px;
+  position: absolute;
+  bottom: calc(108px + var(--row) * 55px);
+  animation: move 14s linear infinite;
+}
+
+@keyframes move {
+  /* 右へ進む（反転） */
+  0%    { left: -40%; transform: scaleX(-1); }
+  8%    { left: -10%; transform: scaleX(-1); }
+  16%   { left: 10%;  transform: scaleX(-1); }
+  24%   { left: 30%;  transform: scaleX(-1); }
+  32%   { left: 50%;  transform: scaleX(-1); }
+
+  /* 立ち止まる */
+  36%   { left: 50%;  transform: scaleX(-1); }
+
+  /* 向きを変えて、左へ少し戻る */
+  36.1% { left: 50%;  transform: scaleX(1); }
+  44%   { left: 30%;  transform: scaleX(1); }
+
+  /* 向きを変えて、右へ */
+  44.1% { left: 30%;  transform: scaleX(-1); }
+  60%   { left: 80%;  transform: scaleX(-1); }
+
+  /* 向きを変えて、画面の外（左）へ帰る */
+  60.1% { left: 80%;  transform: scaleX(1); }
+  88%   { left: -40%; transform: scaleX(1); }
+
+  /* 画面の外で休憩してから、次の周へ */
+  100%  { left: -40%; transform: scaleX(1); }
+}
+
+.dog-house{
+  position: absolute;
+  width: 100px;
+  cursor: pointer;
+  bottom: 0;
+  right: 0;
+}
+
+.house-badge{
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  top:10px;
+  right: 10px;
+  color: #FFF;
+  background-color: #f758aa;
+  border-radius: 50%;
+}
+
+.dog-house img{
+  width: 100%;
 }

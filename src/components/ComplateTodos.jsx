@@ -5,9 +5,10 @@ export const ComplateTodos = (props) => {
       <p className="title">完了のTODO</p>
       <ul>
         {todos.map((todo, index) => (
-          <li key={todo}>
+          <li key={todo.id}>
             <div className="list-row">
-              <p className="todo-item">{todo}</p>
+              <p className="todo-item">{todo.text}</p>
+              <p className="todo-limit">({todo.limit})</p>
               <button onClick={() => onClickBack(index)}>戻す</button>
             </div>
           </li>
