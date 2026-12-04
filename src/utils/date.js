@@ -18,18 +18,12 @@ export const calculateRemainingDays = (limit) =>{
     return (limitDate - todayDate) / (1000 * 60 * 60 * 24 );
 }
 
-export const limitStatusClass = (limit) =>{
-    switch (limit) {
-        case limit < 0:
-            return 'overLimit';
-            break;
-        case 0:
-            return 'today';
-            break;
-        default:
-            return 'feature';
-    }
-}
+export const limitStatusClass = (limit) => {
+    if (limit === null) return 'noLimit';
+    if (limit < 0) return 'overLimit';
+    if (limit === 0) return 'today';
+    return 'future';
+};
 
 export const limitStatusText = (className,date) =>{
     switch (className) {
